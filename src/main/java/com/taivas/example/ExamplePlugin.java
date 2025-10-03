@@ -1,13 +1,18 @@
 package com.taivas.example;
 
 import com.taivas.mb2_plugin_lib.schema.*;
-import com.taivas.plugin.Plugin;
+import com.taivas.plugin.MBPlugin;
 import com.taivas.rcon.RconClient;
 import com.taivas.settings.Settings;
-
+import org.apache.commons.lang.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.io.IOException;
+import java.sql.*;
 
-public class ExamplePlugin implements Plugin {
+public class ExamplePlugin implements MBPlugin {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ExamplePlugin.class);
 
     private RconClient rcon;
     private String helloWorldMessage;
@@ -89,7 +94,7 @@ public class ExamplePlugin implements Plugin {
 
         String message = sayEvent.getMessage();
         if (message.startsWith("!hello")) {
-            rcon.tell(sayEvent.getSlot(), helloWorldMessage);
+            rcon.tell(sayEvent.getSlot(), StringUtils.upperCase(helloWorldMessage));
         }
     }
 
